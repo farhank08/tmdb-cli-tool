@@ -7,6 +7,8 @@
 
 A lightweight **command-line interface (CLI)** application built with **Node.js (v25)** that connects to the **The Movie Database (TMDB) API**. The tool allows users to query movie-related data directly from the terminal using structured commands and options.
 
+Project from https://roadmap.sh/projects/tmdb-cli
+
 ---
 
 ## 📦 Features
@@ -36,13 +38,12 @@ TMDB CLI Tool/
 
 ## ⚙️ Tech Stack
 
-| Layer | Technology |
-|-----|-----------|
-| Runtime | Node.js v25 |
-| CLI Framework | Commander.js |
-| HTTP Client | Axios |
-| Config | dotenv |
-| External API | TMDB (The Movie Database) |
+| Layer         | Technology                |
+| ------------- | ------------------------- |
+| Runtime       | Node.js v25               |
+| CLI Framework | Commander.js              |
+| HTTP Client   | Axios                     |
+| External API  | TMDB (The Movie Database) |
 
 ---
 
@@ -55,8 +56,6 @@ Create a `.env` file in the project root:
 ```env
 TMDB_API_KEY=your_tmdb_api_key
 ```
-
-The API key is loaded via `dotenv` and injected into the Axios client configuration.
 
 ---
 
@@ -81,7 +80,7 @@ The CLI is powered by `commander` and parses arguments via `process.argv`.
 Example structure:
 
 ```bash
-node index.js <command> [options]
+node index.js [options]
 ```
 
 > Commands and options are defined in `index.js` and can be easily extended to support additional TMDB endpoints.
@@ -95,10 +94,12 @@ node index.js --help
 ```
 
 ```bash
-node index.js <command> --option value
+node index.js --type value
 ```
 
-(Exact commands depend on the configured Commander actions in `index.js`.)
+```bash
+node index.js --type value --page value
+```
 
 ---
 
@@ -124,7 +125,7 @@ Create `.env` and add your TMDB API key (see above).
 ### 4. Run the CLI
 
 ```bash
-node index.js
+node index.js --type value
 ```
 
 ---
@@ -144,4 +145,3 @@ This keeps API concerns separated from CLI command logic.
 ## 📄 License
 
 This project is licensed under the ISC License.
-
