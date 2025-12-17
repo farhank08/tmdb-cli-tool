@@ -2,6 +2,8 @@
 
 A Node.js **command-line interface (CLI)** that interacts with **The Movie Database (TMDB) API** to fetch movie data directly from the terminal. The CLI uses **Commander** for command parsing and **Axios** for API communication, with authentication handled via a TMDB Bearer token.
 
+Project from https://roadmap.sh/projects/tmdb-cli
+
 ## Prerequisites
 
 - Node.js runtime
