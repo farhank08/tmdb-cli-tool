@@ -1,147 +1,68 @@
 # TMDB CLI Tool
 
-![Node.js v25](https://img.shields.io/badge/node-v25.x-brightgreen)
-![CLI](https://img.shields.io/badge/type-CLI-blue)
-![TMDB](https://img.shields.io/badge/API-TMDB-01b4e4)
-![License](https://img.shields.io/badge/license-ISC-lightgrey)
+A Node.js **command-line interface (CLI)** that interacts with **The Movie Database (TMDB) API** to fetch movie data directly from the terminal. The CLI uses **Commander** for command parsing and **Axios** for API communication, with authentication handled via a TMDB Bearer token.
 
-A lightweight **command-line interface (CLI)** application built with **Node.js (v25)** that connects to the **The Movie Database (TMDB) API**. The tool allows users to query movie-related data directly from the terminal using structured commands and options.
+## Prerequisites
 
-Project from https://roadmap.sh/projects/tmdb-cli
+- Node.js runtime
 
----
+## Installation
 
-## 📦 Features
-
-- CLI-based interaction using `commander`
-- Fetches data from the TMDB public API
-- Environment-based API key management
-- Axios-based API client abstraction
-- ES Modules (`type: module`)
-- Simple, extensible command structure
-
----
-
-## 🧱 Project Structure
-
-```text
-TMDB CLI Tool/
-├── index.js          # CLI entry point and command definitions
-├── apiClient.js      # Configured Axios client for TMDB API
-├── package.json
-├── package-lock.json
-├── .env              # TMDB API key configuration
-└── .gitignore
-```
-
----
-
-## ⚙️ Tech Stack
-
-| Layer         | Technology                |
-| ------------- | ------------------------- |
-| Runtime       | Node.js v25               |
-| CLI Framework | Commander.js              |
-| HTTP Client   | Axios                     |
-| External API  | TMDB (The Movie Database) |
-
----
-
-## 🔐 Environment Configuration
-
-This project requires a **TMDB API key**.
-
-Create a `.env` file in the project root:
-
-```env
-TMDB_API_KEY=your_tmdb_api_key
-```
-
----
-
-## 🧠 Architecture Overview
-
-```text
-CLI Command
-   │
-Commander Parser
-   │
-apiClient (Axios)
-   │
-TMDB REST API
-```
-
----
-
-## 📡 CLI Commands
-
-The CLI is powered by `commander` and parses arguments via `process.argv`.
-
-Example structure:
-
-```bash
-node index.js [options]
-```
-
-> Commands and options are defined in `index.js` and can be easily extended to support additional TMDB endpoints.
-
----
-
-## 🧪 Example Usage
-
-```bash
-node index.js --help
-```
-
-```bash
-node index.js --type value
-```
-
-```bash
-node index.js --type value --page value
-```
-
----
-
-## 🚀 Getting Started
-
-### 1. Clone the repository
+1. **Clone the repository**
 
 ```bash
 git clone <repository-url>
 cd tmdb-cli-tool
 ```
 
-### 2. Install dependencies
+2. **Install dependencies**
 
 ```bash
 npm install
 ```
 
-### 3. Configure environment variables
+## Configuration
 
-Create `.env` and add your TMDB API key (see above).
+### Environment Variables
 
-### 4. Run the CLI
+This project requires a TMDB API Bearer token.
 
-```bash
-node index.js --type value
+Create a `.env` file in the project root:
+
+```env
+TMDB_API_KEY=your_tmdb_bearer_token
 ```
 
----
+The token is injected into all requests via a configured Axios client.
 
-## 🔌 API Client
+## Running the Application
 
-The `apiClient.js` module:
+Run the CLI using Node.js:
 
-- Loads environment variables
-- Configures a reusable Axios instance
-- Centralizes TMDB base URL and authentication
+```bash
+node index.js <command> [options]
+```
 
-This keeps API concerns separated from CLI command logic.
+The available commands and options are defined using **Commander** in `index.js`.
 
----
+To view all supported commands:
 
-## 📄 License
+```bash
+node index.js --help
+```
+
+## API Communication
+
+- Requests are sent to the TMDB v3 API
+- Base URL: `https://api.themoviedb.org/3/movie`
+- Authentication is handled using an `Authorization: Bearer` header
+- Axios is wrapped in a reusable API client module
+
+## Notes
+
+- A valid TMDB API token is required for all requests
+- Designed as a simple, extensible CLI for exploring TMDB movie data
+
+## License
 
 This project is licensed under the ISC License.
